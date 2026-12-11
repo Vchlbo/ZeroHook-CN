@@ -65,7 +65,14 @@ Copy-Item (Join-Path $repo "Build-ZeroHook.ps1") $stage
 Copy-Item (Join-Path $repo "Build-ZeroHook.cmd") $stage
 Copy-Item (Join-Path $repo "launcher") $stage -Recurse
 New-Item -ItemType Directory -Path (Join-Path $stage "assets") -Force | Out-Null
-Copy-Item (Join-Path $repo "assets\ZeroHook.ico") (Join-Path $stage "assets")
+# 用中文版专属图标（蓝色盾牌 CN）替换官方绿色斜杠零
+Copy-Item (Join-Path $repo "zh\assets\ZeroHook-CN.ico") (Join-Path $stage "assets\ZeroHook.ico")
+
+# 品牌化注入：内嵌图标 base64 + 对外显示名 → ZeroHook-CN
+# 内部标识符（服务名/路径/产品校验/函数名）保持不变
+Step "注入 ZeroHook-CN 品牌"
+python (Join-Path $repo "zh\tools\brand_zh.py")
+if ($LASTEXITCODE -ne 0) { throw "brand_zh.py 失败" }
 
 if (-not $OutputExe) { $OutputExe = Join-Path $build "ZeroHook.zh.exe" }
 

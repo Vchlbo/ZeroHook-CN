@@ -317,10 +317,17 @@ ZeroHook.ps1（上游英文，保持原样，可随时 git pull 同步）
         │
         ├─ zh/tools/apply_zh.py    替换引擎（状态机分词，保护注释/转义/插值/逻辑串）
         ├─ zh/tools/check_remaining.py  残留检测：列出仍是英文的界面文字
+        ├─ zh/tools/generate-icon.ps1   绘制中文版专属图标（蓝色盾牌 + CN 字标，9 尺寸）
+        ├─ zh/tools/brand_zh.py    品牌化注入：内嵌图标 base64 + 对外显示名 → ZeroHook-CN
         └─ zh/build-zh.ps1         一键构建 + 结构校验
                 │
                 └─ zh/build/ZeroHook.zh.ps1 → ZeroHook.zh.exe
 ```
+
+**中文版品牌**：图标与对外显示名均区别于官方（蓝色盾牌 CN / `ZeroHook-CN`），避免被误认为官方版本。
+但**内部标识符保持不变**——服务名 `ZeroHook_AutoBlock`、计划任务 `ZeroHook_LauncherReapply`、
+配置目录 `%LOCALAPPDATA%\ZeroHook`、产品名校验、函数名等一律不动，否则会破坏自动运行、配置读取与回滚。
+`brand_zh.py` 用逐条精确匹配 + 命中数校验（幂等）实现这一点，绝不做全局字符串替换。
 
 **为什么不用「直接改源码」？**
 
@@ -364,4 +371,4 @@ python .\zh\tools\check_remaining.py        # 查看新增的未翻译界面文�
 ### 与上游的关系
 
 - 本分支遵循 GPL v3，保留原版权与许可声明，并明确标注为**非官方中文版**。
-- 建议上游的 Forks 指引：分支应使用**不同的名称和图标**，并指向**自己的更新仓库**。当前构建已阻断自更新，但**尚未更换名称与图标**——若要公开发布，建议先改名（如 `ZeroHook-CN`）并换图标，避免与官方混淆。
+- 建议上游的 Forks 指引：分支应使用**不同的名称和图标**，并指向**自己的更新仓库**。本分支已按此处理：仓库名 `ZeroHook-CN`、专属蓝色盾牌 CN 图标、对外显示名 `ZeroHook-CN`，且已阻断指向上游的自更新——不会在更新时把自己替换回官方英文版。
