@@ -1,0 +1,18 @@
+{
+  "_note": "动态状态文案：含 $ 变量的用 rules（正则，保留变量），静态的用词条。",
+  "ui.dynamic": {
+    "Check for updates": "检查更新",
+    "Update available": "有可用更新",
+    "Checking for updates...": "正在检查更新...",
+    "Auto-Run: ON": "自动运行：开",
+    "Auto-Run: OFF": "自动运行：关",
+    "Detailed logging is on for this session, new sessions and the Auto-Run task. Click to switch it off.": "详细日志已在本次会话、新会话和自动运行任务中开启。点击可关闭。"
+  },
+  "rules": [
+    ["^Update available: v(.+)$", "有可用更新：v\\1"],
+    ["^Downloading v(.+)\\.\\.\\.$", "正在下载 v\\1..."],
+    ["^Installing v(.+)\\.\\.\\.$", "正在安装 v\\1..."],
+    ["^You have the latest version \\(checked (.+)\\)$", "已是最新版本（检查于 \\1）"],
+    ["^Updated to v(.+) just now$", "刚刚更新到 v\\1"]
+  ]
+}

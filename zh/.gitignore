@@ -1,0 +1,8 @@
+# 构建产物不入库（截图除外，README 里引用）
+build/stage/
+build/ZeroHook.zh.ps1
+build/ZeroHook.zh.exe
+build/ZeroHook.zh.exe.bak
+build/ui.xaml
+build/*.txt
+build/candidates.json

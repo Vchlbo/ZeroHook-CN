@@ -10,3 +10,4 @@ zerohook-current.log
 exclusions.json
 Setup-GitHub.ps1
 ZeroHook.exe*
+.workbuddy-ai/
